@@ -1,0 +1,49 @@
+[
+  {
+    "name": "consultar_cardapio",
+    "description": "Busca pizzas, bebidas e combos. Informa preços do catálogo, tamanhos e condições de promoção.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "busca": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Nome ou ingrediente, por exemplo muçarela."
+        },
+        "categoria": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Nome da categoria, por exemplo Pizzas Tradicionais."
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "ver_horario",
+    "description": "Informa horários de atendimento, fuso, endereço e canal de contato.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "iniciar_pedido",
+    "description": "Retorna links oficiais para montar um pedido. Não altera a sacola nem envia mensagens.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  }
+]

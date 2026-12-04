@@ -25,6 +25,14 @@
     RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+([^.\s?]+)\.html[\s?] [NC]
     RewriteRule ^ /%1 [R=301,L]
 
+    RewriteRule ^mcp$ mcp.php [L]
+    RewriteRule ^mcp/server-card$ .well-known/mcp/server-card-v1.json [L]
+
+    # Use PHP to compare media weights when Markdown is explicitly requested.
+    RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+    RewriteCond %{HTTP:Accept} "(^|,)\s*text/markdown\s*(;|,|$)" [NC]
+    RewriteRule ^(?:cardapio|sobre|contato|termos|privacidade)?$ page-representation.php [L]
+
     # 0.4 Reescrita interna: entrega o arquivo .html existente quando requisitado sem extensão
     # Ex: /cardapio -> cardapio.html | /linkbio -> linkbio.html | /privacidade -> privacidade.html
     RewriteCond %{REQUEST_FILENAME} !-d
@@ -93,6 +101,49 @@
     Header set X-Content-Type-Options "nosniff"
     Header set X-Frame-Options "SAMEORIGIN"
     Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Discoverable representations and content types.
+<IfModule mod_mime.c>
+    AddType 'text/markdown; charset=UTF-8' .md
+    <Files "server-card-v1.json">
+        ForceType application/mcp-server-card+json
+    </Files>
+    <Files "ai-catalog.json">
+        ForceType application/ai-catalog+json
+    </Files>
+</IfModule>
+<IfModule mod_headers.c>
+    <FilesMatch "^(index|cardapio|sobre|contato|termos|privacidade)\.(html|md)$">
+        Header always merge Vary Accept
+        Header always set Link "</llms.txt>; rel=\"https://pizzarialabellapetropolis.com.br/llms.txt\"; type=\"text/plain\""
+    </FilesMatch>
+    <FilesMatch "^index\.(html|md)$">
+        Header always merge Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\""
+    </FilesMatch>
+    <FilesMatch "^cardapio\.(html|md)$">
+        Header always merge Link "</cardapio.md>; rel=\"alternate\"; type=\"text/markdown\""
+    </FilesMatch>
+    <FilesMatch "^sobre\.(html|md)$">
+        Header always merge Link "</sobre.md>; rel=\"alternate\"; type=\"text/markdown\""
+    </FilesMatch>
+    <FilesMatch "^contato\.(html|md)$">
+        Header always merge Link "</contato.md>; rel=\"alternate\"; type=\"text/markdown\""
+    </FilesMatch>
+    <FilesMatch "^termos\.(html|md)$">
+        Header always merge Link "</termos.md>; rel=\"alternate\"; type=\"text/markdown\""
+    </FilesMatch>
+    <FilesMatch "^privacidade\.(html|md)$">
+        Header always merge Link "</privacidade.md>; rel=\"alternate\"; type=\"text/markdown\""
+    </FilesMatch>
+    <FilesMatch "^(termos|privacidade)\.md$">
+        Header always set X-Robots-Tag "noindex, follow"
+    </FilesMatch>
+    <FilesMatch "^(server-card(-v1)?|ai-catalog)\.json$">
+        Header always set Access-Control-Allow-Origin "*"
+        Header always set Access-Control-Allow-Methods "GET, HEAD, OPTIONS"
+        Header always set Access-Control-Allow-Headers "Content-Type"
+    </FilesMatch>
 </IfModule>
 
 # 3. Compressão Gzip / Deflate (mod_deflate)

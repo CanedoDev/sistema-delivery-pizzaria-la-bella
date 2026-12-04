@@ -1,0 +1,10 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:pizzarialabellapetropolis.com.br:mcp:catalogo",
+      "type": "application/mcp-server-card+json",
+      "url": "https://pizzarialabellapetropolis.com.br/mcp/server-card"
+    }
+  ]
+}

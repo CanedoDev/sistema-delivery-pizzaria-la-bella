@@ -1,5 +1,6 @@
 # La Bella Pizza: public pages may be crawled by search and answer engines.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /.git/
 Disallow: /.vscode/

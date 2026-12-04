@@ -1202,36 +1202,51 @@ const configurarCheckout = () => {
         }, 300);
     });
 
-    let campoCep = seleciona('#checkout-cep')
+    const campoCep = seleciona('#checkout-cep')
+    const statusCep = seleciona('#checkout-cep-status')
+    const rua = seleciona('#checkout-endereco')
+    const bairro = seleciona('#checkout-bairro')
+    const preenchidos = new Map()
+    let consultaCep = 0
 
     campoCep.addEventListener('input', () => {
-        campoCep.value = campoCep.value.replace(/[^0-9]/g, "")
+        campoCep.value = campoCep.value.replace(/[^0-9]/g, '')
+        consultaCep += 1
+        statusCep.textContent = ''
     })
 
-    campoCep.addEventListener('blur', () => {
-        if (campoCep.value.length !== 8) {
-            alert('CEP inválido! O CEP deve conter 8 números.')
+    campoCep.addEventListener('blur', async () => {
+        const cep = campoCep.value
+        const consultaAtual = ++consultaCep
+        statusCep.textContent = ''
+        if (!cep) return
+        if (cep.length !== 8) {
+            statusCep.textContent = 'Informe um CEP de 8 dígitos ou preencha o endereço manualmente.'
             return
-        } else {
-            fetch(`https://viacep.com.br/ws/${campoCep.value}/json/`)
-                .then(resposta => {
-                    if (!resposta.ok) {
-                        throw new Error('Erro no status do servidor: ' + resposta.status)
-                    }
-                    return resposta.json();
-                })
-                .then(data => {
-                    if (data.erro) {
-                        alert('CEP não encontrado!')
-                        return
-                    } else {
+        }
 
-                        seleciona('#checkout-endereco').value = data.logradouro
-                        seleciona('#checkout-bairro').value = data.bairro
+        try {
+            const response = await fetch(`https://viacep.com.br/ws/${cep}/json/`, {
+                credentials: 'omit',
+                referrerPolicy: 'no-referrer'
+            })
+            if (!response.ok) throw new Error('Consulta de CEP indisponível')
+            const endereco = await response.json()
+            if (consultaAtual !== consultaCep) return
+            if (endereco.erro) {
+                statusCep.textContent = 'CEP não encontrado. Você pode preencher o endereço manualmente.'
+                return
+            }
 
-                        seleciona('#checkout-numero').focus()
-                    }
-                })
+            for (const [campo, valor] of [[rua, endereco.logradouro], [bairro, endereco.bairro]]) {
+                if (typeof valor !== 'string' || !valor || (campo.value && campo.value !== preenchidos.get(campo))) continue
+                campo.value = valor
+                preenchidos.set(campo, valor)
+            }
+        } catch {
+            if (consultaAtual === consultaCep) {
+                statusCep.textContent = 'Não foi possível consultar o CEP. Você pode preencher o endereço manualmente.'
+            }
         }
     })
 
@@ -1263,7 +1278,7 @@ const configurarCheckout = () => {
 
         let url = `https://wa.me/5524999323962?text=${mensagemFinal}`
 
-        window.open(url, '_blank')
+        window.open(url, '_blank', 'noopener,noreferrer')
 
         cart = []
         fecharCheckout()

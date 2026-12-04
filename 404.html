@@ -5,15 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YB0XWB4P99"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-YB0XWB4P99');
-    </script>
     <title>Página Não Encontrada (404) | La Bella Pizza Petrópolis</title>
     <meta name="description" content="Ops! A página que você tentou acessar não foi encontrada. Volte à página inicial ou ao cardápio da La Bella Pizza Petrópolis.">
     <meta name="robots" content="noindex, follow">
@@ -266,6 +257,11 @@
             line-height: 1.4;
         }
 
+        .error-footer a {
+            color: inherit;
+            text-decoration: underline;
+        }
+
         @media (max-width: 480px) {
             .error-actions {
                 flex-direction: column;
@@ -310,11 +306,15 @@
 
             <div class="error-actions">
                 <a href="/" class="error-btn error-btn-primary">Página Inicial</a>
-                <a href="cardapio" class="error-btn error-btn-secondary">Nosso Cardápio</a>
+                <a href="/cardapio" class="error-btn error-btn-secondary">Nosso Cardápio</a>
             </div>
 
             <footer class="error-footer">
                 <p>La Bella Pizza Petrópolis © 2026 · Desenvolvido por Canedo Web Studio</p>
+                <nav class="footer-sign" aria-label="Informações legais">
+                    <a href="/termos">Termos de uso</a> · <a href="/privacidade">Política de privacidade</a> ·
+                    <a href="/#preferencias-de-cookies">Preferências de cookies</a>
+                </nav>
             </footer>
         </main>
     </div>

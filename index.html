@@ -5,23 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YB0XWB4P99"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-
-        gtag('config', 'G-YB0XWB4P99');
-    </script>
-    <!--microsoft clarity-->
-    <script type="text/javascript">
-        (function (c, l, a, r, i, t, y) {
-            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
-            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-        })(window, document, "clarity", "script", "yv1ou02qbj");
-    </script>
     <title>Pizza no Bingen, Petrópolis | La Bella Pizza</title>
     <meta name="description"
         content="Pizza no Bingen é na La Bella Pizza: massa de fermentação lenta de 48h, salão na Rua Bingen, 2076 e delivery em Petrópolis. Veja o cardápio e peça online.">
@@ -155,6 +138,9 @@
             }
         });
     </script>
+    <link rel="alternate" type="text/markdown" href="https://pizzarialabellapetropolis.com.br/index.md">
+    <link rel="https://pizzarialabellapetropolis.com.br/llms.txt" type="text/plain" href="https://pizzarialabellapetropolis.com.br/llms.txt">
+    <script src="/js/webmcp.js?v=1" defer></script>
 </head>
 
 <body>
@@ -199,8 +185,8 @@
                     width="90" height="60">
             </a>
 
-            <a href="#sobre" class="nav-link" data-section="sobre">Sobre</a>
-            <a href="#contato" class="nav-link" data-section="contato">Contato</a>
+            <a href="/sobre" class="nav-link" data-section="sobre">Sobre</a>
+            <a href="/contato" class="nav-link" data-section="contato">Contato</a>
             <a href="cardapio" class="nav-btn">Pedir Pizza</a>
             <div class="hamburger-menu">
                 <span></span>
@@ -499,11 +485,11 @@
                 </div>
             </section>
 
-            <section class="promocao">
+            <section class="promocao" id="promocoes">
                 <div class="promocao-container">
                     <div class="promo-slider">
                         <div class="promo-slides">
-                            <a href="cardapio" class="promo-slide promo-banner-red" data-promo="quarta">
+                            <a href="/cardapio?promo=quarta#cardapio" class="promo-slide promo-banner-red" data-promo="quarta">
                                 <div class="promo-banner-img">
                                     <picture>
                                         <source media="(max-width: 768px)"
@@ -579,7 +565,7 @@
                                     </div>
                                 </div>
                             </a>
-                            <a href="cardapio" class="promo-slide promo-banner-green" data-promo="terca">
+                            <a href="/cardapio?promo=terca#cardapio" class="promo-slide promo-banner-green" data-promo="terca">
                                 <div class="promo-banner-img">
                                     <picture>
                                         <source media="(max-width: 768px)"
@@ -732,7 +718,7 @@
                 </div>
             </section>
 
-            <section class="sobre">
+            <section class="sobre" id="sobre">
                 <h2 class="sobre-main-title">Sobre nós</h2>
                 <div class="sobre-container">
                     <div class="sobre-left">
@@ -766,7 +752,7 @@
                 </div>
 
                 <!-- CTA Button -->
-                <div class="sobre-cta">
+                <div class="sobre-cta" id="pedido">
                     <a href="cardapio" class="btn-peca-cliques">
                         <img src="assets/img/logo-la-bella-pizza.webp" alt="Logo La Bella Pizza Petrópolis"
                             class="btn-logo" width="45" height="30" loading="lazy" decoding="async">
@@ -1341,9 +1327,20 @@
       },
       "sameAs": [
         "https://www.instagram.com/labellapizzapetropolis/",
-        "https://www.facebook.com/labellapizzapetropolis/"
+        "https://www.facebook.com/labellapizzapetropolis/",
+        "https://www.google.com/maps?cid=13699438979146855499",
+        "https://restaurantguru.com.br/Pizzaria-La-Bella-Petropolis",
+        "https://www.benditoguia.com.br/empresa/pizzaria-la-bella-bingen-petropolis-rj"
       ],
-      "hasMap": "https://maps.google.com/?q=Pizzaria+La+Bella,+Rua+Bingen,+2076+-+Bingen,+Petr%C3%B3polis+-+RJ,+25660-008"
+      "hasMap": "https://www.google.com/maps?cid=13699438979146855499",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -22.5107661,
+        "longitude": -43.2112653
+      },
+      "makesOffer": {
+        "@id": "https://pizzarialabellapetropolis.com.br/#delivery-offer"
+      }
     },
     {
       "@type": "FAQPage",
@@ -1422,6 +1419,46 @@
       "about": {
         "@id": "https://pizzarialabellapetropolis.com.br/#restaurant"
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://pizzarialabellapetropolis.com.br/#delivery",
+      "name": "Delivery da La Bella Pizza",
+      "serviceType": "Entrega de pizzas",
+      "provider": {
+        "@id": "https://pizzarialabellapetropolis.com.br/#restaurant"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Petrópolis",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Rio de Janeiro"
+          }
+        },
+        {
+          "@type": "Place",
+          "name": "Bingen",
+          "containedInPlace": {
+            "@type": "City",
+            "name": "Petrópolis"
+          }
+        }
+      ],
+      "url": "https://pizzarialabellapetropolis.com.br/cardapio",
+      "description": "Delivery em Bingen e Petrópolis. Consulte taxa, prazo e disponibilidade para seu endereço pelo WhatsApp."
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://pizzarialabellapetropolis.com.br/#delivery-offer",
+      "url": "https://pizzarialabellapetropolis.com.br/cardapio",
+      "offeredBy": {
+        "@id": "https://pizzarialabellapetropolis.com.br/#restaurant"
+      },
+      "itemOffered": {
+        "@id": "https://pizzarialabellapetropolis.com.br/#delivery"
+      }
     }
   ]
 }
@@ -1439,8 +1476,8 @@
                         <ul>
                             <li><a href="#inicio">Home</a></li>
                             <li><a href="cardapio">Cardápio</a></li>
-                            <li><a href="#sobre">Sobre</a></li>
-                            <li><a href="#contato">Contato</a></li>
+                            <li><a href="/sobre">Sobre</a></li>
+                            <li><a href="/contato">Contato</a></li>
                         </ul>
                     </div>
                     <div class="middle">
@@ -1484,6 +1521,11 @@
                     <div class="horario"><strong>Horários:</strong> Ter a Qui: 18h às 22h45 | Sex a Dom: 18h às 23h45 |
                         Seg: Fechado</div>
                 </div>
+                <nav aria-label="Informações legais" class="footer-legal-links">
+                    <a href="/termos">Termos de uso</a>
+                    <a href="/privacidade">Política de privacidade</a>
+                    <a id="preferencias-de-cookies" href="/#preferencias-de-cookies" data-cookie-preferences>Preferências de cookies</a>
+                </nav>
                 <div class="footer-credits">
                     <a href="https://canedoweb.vercel.app/" target="_blank" rel="noopener noreferrer">Desenvolvido por
                         Canedo Web Studio</a>
@@ -1526,11 +1568,11 @@
         <span class="floating-delivery-tooltip">Pedir Pizza</span>
     </a>
 
-    <script src="js/promo-slider.js?v=13" defer></script>
+    <script src="js/promo-slider.js?v=14" defer></script>
     <script src="js/nav-scrollspy.js?v=13" defer></script>
     <script src="js/loader.js?v=16" defer></script>
     <script src="js/magnetic.js?v=13" defer></script>
-    <script src="js/cookie-banner.js?v=13" defer></script>
+    <script src="js/cookie-banner.js?v=16" data-measure defer></script>
 </body>
 
 </html>

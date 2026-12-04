@@ -30,7 +30,9 @@ function setup(day = 4) {
     const get = key => { if (!elements.has(key)) elements.set(key, new Element()); return elements.get(key); };
     const opened = [];
     const alerts = [];
-    const ctx = vm.createContext({ console, document: { querySelector: get, querySelectorAll: () => [], addEventListener() {} }, window: { open: url => opened.push(url), isFeriadoOuVespera: () => false }, setTimeout: () => {}, alert: text => alerts.push(text), day });
+    const requests = [];
+    const cepData = {logradouro:'Via de Teste', bairro:'Bairro de Teste'};
+    const ctx = vm.createContext({ console, document: { querySelector: get, querySelectorAll: () => [], addEventListener() {} }, window: { open: url => opened.push(url), isFeriadoOuVespera: () => false }, fetch: async (url, config) => { requests.push({url, config}); return {ok:true, json:async () => cepData}; }, setTimeout: () => {}, alert: text => alerts.push(text), day });
     const run = code => vm.runInContext(code, ctx);
     run(fs.readFileSync(path.join(root, 'js/pizzaJson.js'), 'utf8'));
     run(`let cart=[]; let pizzaPromoQuartaUm=[2,6,4,5,7,8,11,14,15,20,24]; let pizzaPromoQuartaDois=[26,39,29,32,42]; const getPromocaoStatus=()=>({quartaFeira:day===3}); const seleciona=s=>document.querySelector(s); const selecionaTodos=()=>[]; const formatoReal=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); const arredondarMoeda=v=>Math.round((v+Number.EPSILON)*100)/100; const mostrarCarrinho=()=>{}; const fecharModalMeioAMeio=()=>{}; const fecharCheckout=()=>{}; const mostrarPopupAvisoPromo=()=>{}; const tamanhosMeio=[{key:'M'},{key:'G'},{key:'S'},{key:'MX'}]; let meioState={};`);
@@ -66,7 +68,7 @@ function setup(day = 4) {
         reports.push({name,pedido,message});
         return {pedido,message};
     };
-    return {run,add,half,combo,verify,get,opened,alerts};
+    return {run,add,half,combo,verify,get,opened,alerts,requests,cepData};
 }
 test('01 — pizza normal média',()=>{const s=setup();s.add(1,'M');s.verify('Pizza média',54.90,['Muçarela']);});
 test('02 — quantidades e centavos com bebida Zero',()=>{const s=setup();s.add(1,'M',3);s.add(69,'600ml',2,{customName:'Coca-Cola Zero'});s.verify('3 pizzas + 2 bebidas',180.70,['3x Muçarela','2x Coca-Cola Zero']);});
@@ -113,4 +115,30 @@ after(()=>{
     for(const r of reports)lines.push('', '## '+r.name, '', '```text',r.message,'```');
     fs.mkdirSync(path.join(root,'docs'),{recursive:true});
     fs.writeFileSync(path.join(root,'docs/qa-pedidos.md'),lines.join('\n')+'\n');
+});
+
+
+test('CEP opcional consulta só o número e preserva o endereço manual', async () => {
+    const s = setup();
+    s.run('configurarCheckout()');
+    const cep = s.get('#checkout-cep');
+    await cep.listeners.blur();
+    assert.equal(s.requests.length, 0);
+    cep.value = '123';
+    await cep.listeners.blur();
+    assert.equal(s.requests.length, 0);
+    assert.match(s.get('#checkout-cep-status').textContent, /manualmente/);
+    cep.value = '12345678';
+    s.get('#checkout-endereco').value = 'Rua preenchida manualmente';
+    await cep.listeners.blur();
+    assert.equal(s.requests[0].url, 'https://viacep.com.br/ws/12345678/json/');
+    assert.equal(s.requests[0].config.referrerPolicy, 'no-referrer');
+    assert.equal(s.get('#checkout-endereco').value, 'Rua preenchida manualmente');
+    assert.equal(s.get('#checkout-bairro').value, 'Bairro de Teste');
+    s.cepData.erro = true;
+    cep.value = '87654321';
+    await cep.listeners.blur();
+    assert.match(s.get('#checkout-cep-status').textContent, /manualmente/);
+    assert.equal(s.get('#checkout-endereco').value, 'Rua preenchida manualmente');
+    assert.deepEqual(s.opened, []);
 });
