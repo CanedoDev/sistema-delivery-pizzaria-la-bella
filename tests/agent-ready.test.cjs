@@ -246,3 +246,26 @@ test('Âncoras da home e do cardápio resolvem e todos os rodapés ligam às pá
     }
     assert.match(pages.get('cardapio.html'), /href="\/sobre" class="nav-link"/);
 });
+
+test('Checkout identifica os dados que entram no link e mantém o aviso junto ao botão', () => {
+    const page = fs.readFileSync(path.join(root, 'cardapio.html'), 'utf8');
+    assert.match(page, /id="checkout-whatsapp-help">Seu nome, telefone e endereço seguem no link[^<]*<a href="\/privacidade">Política de Privacidade<\/a>\.<\/p>\s*<button[^>]+aria-describedby="checkout-whatsapp-help">Abrir WhatsApp<\/button>/);
+    for (const file of ['index.html','cardapio.html']) {
+        assert.doesNotMatch(fs.readFileSync(path.join(root, file), 'utf8'), /js\/security\.js/);
+    }
+});
+
+test('Apache protege arquivos internos e aplica políticas de segurança', {skip: !origin}, async () => {
+    const get = route => fetch(origin + route, {method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(5000)});
+    for (const route of ['/README.md','/readme.MD','/skills-lock.json','/docs/agent-ready.md','/.git/config','/js/security.js?v=13']) {
+        const response = await get(route);
+        assert.equal(response.status, 403, route);
+        assert.equal(response.headers.get('permissions-policy'), 'camera=(), microphone=(), geolocation=()');
+    }
+    for (const route of ['/', '/cardapio', '/index.md', '/cardapio.md', '/sobre.md', '/contato.md', '/termos.md', '/privacidade.md', '/llms.txt', '/.well-known/ai-catalog.json']) {
+        const response = await get(route);
+        assert.equal(response.status, 200, route);
+        assert.equal(response.headers.get('permissions-policy'), 'camera=(), microphone=(), geolocation=()', route);
+        assert.equal(response.headers.get('strict-transport-security'), origin.startsWith('https:') ? 'max-age=31536000' : null, route);
+    }
+});
