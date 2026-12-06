@@ -549,18 +549,12 @@ body {
     text-align: center;
     margin-bottom: 90px;
     /* Espaço para o "overflow" da imagem da pizza */
-    word-spacing: 0.35em;
     letter-spacing: 0.5px;
 }
 
 .split-word {
     display: inline-block;
     white-space: nowrap;
-    margin-right: 0.35em;
-}
-
-.split-word:last-child {
-    margin-right: 0;
 }
 
 .split-char,
@@ -631,7 +625,6 @@ body {
     /* Reduzi de 40px */
     font-weight: 100;
     margin: 10px 0;
-    word-spacing: 0.35em;
     letter-spacing: 0.5px;
 }
 
@@ -825,7 +818,6 @@ body {
             font-weight: 100;
             margin-bottom: 10px;
             line-height: 1.1;
-            word-spacing: 0.35em;
             letter-spacing: 0.5px;
         }
 
@@ -879,7 +871,6 @@ body {
     text-align: center;
     color: #333333;
     margin-bottom: 40px;
-    word-spacing: 0.35em;
     letter-spacing: 0.5px;
 }
 

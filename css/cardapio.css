@@ -215,7 +215,6 @@ main {
     line-height: 1.1;
     margin-bottom: 10px;
     font-family: 'Damion', cursive;
-    word-spacing: 0.35em;
     letter-spacing: 0.5px;
 }
 
@@ -1291,17 +1290,6 @@ aside.show {
     font-family: 'Damion', cursive;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    word-spacing: 0.35em;
-}
-
-.split-word {
-    display: inline-block;
-    white-space: nowrap;
-    margin-right: 0.35em;
-}
-
-.split-word:last-child {
-    margin-right: 0;
 }
 
 @media (max-width: 840px) {
@@ -1409,7 +1397,6 @@ aside.show {
     line-height: 1.25;
     padding-top: 4px;
     overflow: visible;
-    word-spacing: 0.35em;
     letter-spacing: 0.5px;
 }
 
@@ -2207,7 +2194,6 @@ aside.show {
     font-weight: 100;
     margin: 0;
     line-height: 1.1;
-    word-spacing: 0.35em;
     letter-spacing: 0.5px;
 }
 
@@ -2708,7 +2694,6 @@ aside.show {
     color: #DE4E45;
     margin: 0;
     line-height: 1.1;
-    word-spacing: 0.35em;
     letter-spacing: 0.5px;
 }
 

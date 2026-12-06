@@ -922,7 +922,7 @@ const atualizarCarrinho = () => {
 
                 let refriBadge = ''
                 if (itemDoCarrinho.size === 'S' || itemDoCarrinho.size === 'MX') {
-                    const nomeRefri = itemDoCarrinho.refrigerante || 'Refri 2L (Sujeito a estoque)'
+                    const nomeRefri = itemDoCarrinho.refrigerante || 'Bebida de brinde (Sujeita à disponibilidade)'
                     refriBadge = `<div class="cart--item-refri">Brinde: ${nomeRefri}</div>`
                 }
 
@@ -1559,7 +1559,6 @@ const carregarPizzas = () => {
                 titulo.classList.add(categoriaSlug);
                 titulo.innerHTML = ultimaCategoria;
                 fragment.append(titulo);
-                if (window.animateTitle) window.animateTitle(titulo);
 
                 if (ultimaCategoria === 'Pizzas Tradicionais') {
                     desenharCardMeio('salgada');
@@ -1632,7 +1631,6 @@ const carregarPizzas = () => {
             tituloTerca.classList.add('category-title');
             tituloTerca.innerHTML = "La Bella em Dobro";
             fragment.append(tituloTerca);
-            if (window.animateTitle) window.animateTitle(tituloTerca);
 
             combosTerca.forEach((combo, idx) => {
                 let comboItem = seleciona('.models .card').cloneNode(true);
@@ -1685,7 +1683,6 @@ const carregarPizzas = () => {
             tituloPromo.classList.add('category-title', 'ofertas-do-dia');
             tituloPromo.innerHTML = "Ofertas do Dia";
             fragment.append(tituloPromo);
-            if (window.animateTitle) window.animateTitle(tituloPromo);
 
             pizzasPromo.forEach(obj => desenharCard(obj, true));
         }
@@ -1714,6 +1711,11 @@ const carregarPizzas = () => {
 
     // Monta todos os cards em um único reflow no DOM
     grid.append(fragment);
+
+    // SplitText usa o espaçamento da fonte com os títulos já no DOM.
+    if (window.animateTitle) {
+        grid.querySelectorAll('.category-title').forEach(window.animateTitle);
+    }
 
     if (typeof ScrollTrigger !== 'undefined') {
         requestAnimationFrame(() => ScrollTrigger.refresh());

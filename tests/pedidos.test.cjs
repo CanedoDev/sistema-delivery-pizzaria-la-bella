@@ -142,3 +142,28 @@ test('CEP opcional consulta só o número e preserva o endereço manual', async 
     assert.equal(s.get('#checkout-endereco').value, 'Rua preenchida manualmente');
     assert.deepEqual(s.opened, []);
 });
+
+test('Brindes novos de 1,5 L aparecem nos dois seletores e no pedido sem alterar o total', () => {
+    const names = ['Mate Zero Limão', 'Mate Natural', 'Ice Tea Pêssego', 'Ice Tea Limão'];
+    const markup = fs.readFileSync(path.join(root, 'cardapio.html'), 'utf8');
+    const selectors = [...markup.matchAll(/<select class="(?:pizzaInfo|meioInfo)--refriSelect"[\s\S]*?<\/select>/g)];
+    assert.equal(selectors.length, 2);
+    for (const [select] of selectors) {
+        assert.match(select, /aria-label="Escolha sua bebida de brinde"/);
+        assert.equal((select.match(/<option value=/g) || []).length, 10);
+        for (const name of names) {
+            assert.ok(select.includes(`<option value="${name} 1,5 L">${name} 1,5 L (grátis)</option>`));
+        }
+    }
+    const baseline = setup();
+    baseline.half(1, 2, 'S');
+    const originalTotal = baseline.run('capturarDadosDoPedido().total');
+    for (const name of names) {
+        const s = setup();
+        s.get('.meioInfo--refriSelect').value = name + ' 1,5 L';
+        s.half(1, 2, 'S');
+        assert.equal(s.run('capturarDadosDoPedido().total'), originalTotal);
+        const message = s.run('formatarMensagemPedido(capturarDadosDoPedido(),dadosTeste)');
+        assert.ok(message.includes('Brinde: 1x ' + name + ' 1,5 L (Sujeito a estoque)'));
+    }
+});
